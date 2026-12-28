@@ -5,8 +5,8 @@ A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for an
 
 This is a learning project. It starts very small and grows one MCP feature at a time.
 
-> **Status:** early scaffold. The server runs and exposes one tool. It does not
-> call Angel One yet.
+> **Status:** early. The server exposes one tool. SmartAPI sign-in and holdings are
+> written, but not yet exposed as MCP tools.
 >
 > This project is not affiliated with or endorsed by Angel One. Use it at your own risk.
 
@@ -42,18 +42,29 @@ pnpm inspect
 `.env.example` to `.env` and fill in your
 [SmartAPI](https://smartapi.angelone.in/) details.
 
-| Variable               | Meaning                       |
-| ---------------------- | ----------------------------- |
-| `ANGELONE_API_KEY`     | SmartAPI app key              |
-| `ANGELONE_CLIENT_CODE` | Your Angel One client ID      |
-| `ANGELONE_PIN`         | Your account PIN              |
-| `ANGELONE_TOTP_SECRET` | Secret used to generate TOTPs |
+| Variable               | Meaning                  |
+| ---------------------- | ------------------------ |
+| `ANGELONE_API_KEY`     | SmartAPI app key         |
+| `ANGELONE_CLIENT_CODE` | Your Angel One client ID |
+| `ANGELONE_PIN`         | Your account PIN         |
+| `ANGELONE_PUBLIC_IP`   | Optional: your public IP |
+
+The one-time code (TOTP) is not stored. You type it when you sign in.
 
 `.env` is gitignored. These values give access to a real trading account, so never
 commit or share them.
 
 `pnpm start` and `pnpm dev` load `.env`. An MCP client that launches the server
 itself does not, so set the variables in that client's configuration.
+
+## Try the Angel One calls
+
+With `.env` filled in, this signs in and prints your holdings. It asks for the
+code from your authenticator app and only reads data.
+
+```sh
+pnpm holdings
+```
 
 ## Connect an MCP client
 
@@ -104,7 +115,12 @@ src/
   index.ts              entry point: serves over stdio
   server.ts             builds the MCP server and registers features
   config.ts             environment variables
+  session.ts            session token, kept in memory until midnight IST
+  angelone/             repositories: one SmartAPI area each
+  use-cases/            what the app does, built on the repositories
   tools/                one file per tool
+scripts/
+  holdings.ts           manual test against the live API
 tests/
   server.test.ts        end-to-end tests with a real MCP client over stdio
 ```
@@ -114,7 +130,8 @@ tests/
 Read-only features come first. The order may change.
 
 - [x] Server scaffold and `server_status` tool
-- [ ] Log in to SmartAPI and manage the session
+- [x] Log in to SmartAPI and manage the session
+- [x] Fetch holdings from SmartAPI (not yet a tool)
 - [ ] Read-only tools: profile, holdings, positions, quotes
 - [ ] Resources and resource templates
 - [ ] Prompts

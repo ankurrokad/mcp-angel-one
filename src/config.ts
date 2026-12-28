@@ -2,7 +2,6 @@ export const CREDENTIAL_VARS = [
   "ANGELONE_API_KEY",
   "ANGELONE_CLIENT_CODE",
   "ANGELONE_PIN",
-  "ANGELONE_TOTP_SECRET",
 ] as const;
 
 export type CredentialVar = (typeof CREDENTIAL_VARS)[number];

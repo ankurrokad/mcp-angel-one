@@ -40,7 +40,7 @@ describe("server_status", () => {
 
     expect(result.structuredContent).toMatchObject({
       credentialsConfigured: false,
-      missingVariables: ["ANGELONE_CLIENT_CODE", "ANGELONE_PIN", "ANGELONE_TOTP_SECRET"],
+      missingVariables: ["ANGELONE_CLIENT_CODE", "ANGELONE_PIN"],
     });
   });
 
@@ -49,7 +49,6 @@ describe("server_status", () => {
       ANGELONE_API_KEY: "secret-key",
       ANGELONE_CLIENT_CODE: "secret-code",
       ANGELONE_PIN: "secret-pin",
-      ANGELONE_TOTP_SECRET: "secret-totp",
     });
 
     const result = await client.callTool({ name: "server_status" });
