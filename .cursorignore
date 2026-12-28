@@ -1,0 +1,4 @@
+# Secrets: keep broker credentials away from AI features
+.env
+.env.*
+!.env.example
