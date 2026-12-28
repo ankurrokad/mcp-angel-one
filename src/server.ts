@@ -7,7 +7,7 @@ const { version } = createRequire(import.meta.url)("../package.json") as { versi
 
 /** Builds a fresh server instance with every tool registered. */
 export function createServer(env: NodeJS.ProcessEnv = process.env): McpServer {
-  const server = new McpServer({ name: "angle-one-mcp", version });
+  const server = new McpServer({ name: "mcp-angel-one", version });
   registerServerStatus(server, version, env);
   return server;
 }

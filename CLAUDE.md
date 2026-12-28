@@ -1,4 +1,4 @@
-# angle-one-mcp
+# mcp-angel-one
 
 Learning project: an MCP server for an Angel One account. The owner is learning how
 to build MCP servers, so work in small steps and explain the MCP concept each one uses.

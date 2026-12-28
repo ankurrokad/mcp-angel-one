@@ -1,4 +1,4 @@
-# angle-one-mcp
+# mcp-angel-one
 
 A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for an
 [Angel One](https://www.angelone.in/) trading account, written in TypeScript.
@@ -65,7 +65,7 @@ stdout, which is reserved for protocol messages.
 **Claude Code**
 
 ```sh
-claude mcp add angle-one -- node /absolute/path/to/angle-one-mcp/dist/index.js
+claude mcp add angel-one -- node /absolute/path/to/mcp-angel-one/dist/index.js
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`)
@@ -73,9 +73,9 @@ claude mcp add angle-one -- node /absolute/path/to/angle-one-mcp/dist/index.js
 ```json
 {
   "mcpServers": {
-    "angle-one": {
+    "angel-one": {
       "command": "node",
-      "args": ["/absolute/path/to/angle-one-mcp/dist/index.js"]
+      "args": ["/absolute/path/to/mcp-angel-one/dist/index.js"]
     }
   }
 }

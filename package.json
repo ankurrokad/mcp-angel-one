@@ -1,5 +1,5 @@
 {
-  "name": "angle-one-mcp",
+  "name": "mcp-angel-one",
   "version": "0.1.0",
   "description": "A learning project: an MCP server for an Angel One trading account",
   "type": "module",
@@ -10,7 +10,7 @@
     "node": ">=22.12.0"
   },
   "bin": {
-    "angle-one-mcp": "dist/index.js"
+    "mcp-angel-one": "dist/index.js"
   },
   "scripts": {
     "dev": "tsx watch --clear-screen=false --env-file-if-exists=.env src/index.ts",
