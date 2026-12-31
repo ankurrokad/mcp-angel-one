@@ -1,15 +1,51 @@
 # mcp-angel-one
 
-A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for an
-[Angel One](https://www.angelone.in/) trading account, written in TypeScript.
+[![CI](https://github.com/ankurrokad/mcp-angel-one/actions/workflows/ci.yml/badge.svg)](https://github.com/ankurrokad/mcp-angel-one/actions/workflows/ci.yml)
 
-This is a learning project. It starts very small and grows one MCP feature at a time.
+**Ask an AI assistant about your [Angel One](https://www.angelone.in/) portfolio, without
+giving it the power to trade.**
 
-The server is read-only: it reads your account data and cannot place or change orders.
+An [MCP](https://modelcontextprotocol.io) server, written in TypeScript, that reads your
+holdings and positions.
 
-> **Status:** early. The server can report its setup and read your holdings and positions.
->
-> This project is not affiliated with or endorsed by Angel One. Use it at your own risk.
+- **Read-only.** It has no tool that places, changes or cancels an order.
+- **Your one-time code stays out of the chat.** Your MCP client asks you for it and sends
+  it to the server, so the model never sees it.
+- **Nothing stored on disk by the server.** The session token is kept in memory until
+  midnight IST or until the server stops.
+
+Once it is connected, try asking:
+
+- "Which of my holdings are in loss?"
+- "Which three holdings are worth the most right now?"
+- "What positions am I carrying today?"
+
+> A learning project, not affiliated with or endorsed by Angel One. Your holdings and
+> positions are sent to the model you use. Use it at your own risk.
+
+## How sign-in works
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant Model
+    participant Client as MCP client
+    participant Server as mcp-angel-one
+    participant API as Angel One
+
+    Model->>Client: call get_holdings
+    Client->>Server: get_holdings
+    Server-->>Client: I need your one-time code
+    Client->>You: prompt
+    You-->>Client: code
+    Client->>Server: code
+    Server->>API: sign in, then fetch holdings
+    API-->>Server: holdings
+    Server-->>Client: holdings
+    Client-->>Model: holdings
+```
+
+The code goes from you to the client to the server. It never passes through the model.
 
 ## What works today
 
