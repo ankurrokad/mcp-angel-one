@@ -22,7 +22,11 @@ Use pnpm, never npm or yarn.
 
 ## Git
 
-- Commit at every checkpoint (a working, checked step), using Conventional Commits.
+- Never commit without the owner's explicit go-ahead in chat. This includes amends,
+  merges and any other command that creates a commit. A go-ahead covers only the
+  changes it was given for, not later ones.
+- At every checkpoint (a working, checked step), stop, summarise the changes and ask
+  whether to commit. Use Conventional Commits.
 - Update the README's tool table and roadmap when a feature lands.
 
 ## Safety
