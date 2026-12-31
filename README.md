@@ -5,7 +5,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for an
 
 This is a learning project. It starts very small and grows one MCP feature at a time.
 
-> **Status:** early. The server can report its setup and read your holdings.
+> **Status:** early. The server can report its setup and read your holdings and positions.
 >
 > This project is not affiliated with or endorsed by Angel One. Use it at your own risk.
 
@@ -15,6 +15,7 @@ This is a learning project. It starts very small and grows one MCP feature at a 
 | --------------- | ----------------------------------------------------------------------------- |
 | `server_status` | Returns the server version and which Angel One credential variables are unset |
 | `get_holdings`  | Lists your holdings, asking for your one-time code when you are not signed in |
+| `get_positions` | Lists your current positions, with the same sign-in as `get_holdings`         |
 
 ## Signing in
 
@@ -24,7 +25,7 @@ client for the code from your authenticator app
 The client prompts you and sends your answer to the server, so the model never sees it.
 The session is kept in memory until midnight IST or until the server stops.
 
-The client must support form elicitation, otherwise `get_holdings` fails.
+The client must support form elicitation, otherwise the account tools fail.
 
 The MCP specification says not to collect passwords or access credentials through form
 elicitation, because the client sees what you type. A one-time code is short-lived, but
@@ -147,7 +148,8 @@ Read-only features come first. The order may change.
 - [x] Server scaffold and `server_status` tool
 - [x] Log in to SmartAPI and manage the session
 - [x] Holdings tool, with the one-time code asked through elicitation
-- [ ] More read-only tools: profile, positions, quotes
+- [x] Positions tool
+- [ ] More read-only tools: profile, quotes
 - [ ] Resources and resource templates
 - [ ] Prompts
 - [ ] Structured errors, logging and progress notifications

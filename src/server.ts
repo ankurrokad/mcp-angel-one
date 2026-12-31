@@ -3,6 +3,7 @@ import { McpServer } from "@modelcontextprotocol/server";
 import type { Fetch } from "./angelone/http.js";
 import { SessionStore } from "./session.js";
 import { registerGetHoldings } from "./tools/get-holdings.js";
+import { registerGetPositions } from "./tools/get-positions.js";
 import { registerServerStatus } from "./tools/server-status.js";
 
 // Resolves from both src/ and dist/, which sit one level below package.json.
@@ -25,5 +26,6 @@ export function createServer({
   const server = new McpServer({ name: "mcp-angel-one", version });
   registerServerStatus(server, version, env);
   registerGetHoldings(server, env, sessions, fetch);
+  registerGetPositions(server, env, sessions, fetch);
   return server;
 }
