@@ -34,6 +34,7 @@ Use pnpm, never npm or yarn.
 This talks to a real trading account.
 
 - Never commit `.env` or print, log or return credential or token values.
-- Build read-only features first. Anything that places, changes or cancels an order
-  needs explicit user confirmation and must be discussed before it is built.
+- This server is read-only. Never add anything that places, changes, cancels or
+  converts an order or position, or otherwise acts on the account.
+- Read only the user's own account data. No market quotes or price lookups.
 - Tests must not call the live Angel One API.

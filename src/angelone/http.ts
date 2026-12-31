@@ -2,6 +2,18 @@ import * as z from "zod/v4";
 
 const BASE_URL = "https://apiconnect.angelone.in";
 
+/**
+ * The only SmartAPI calls this server can make: signing in and reading the account.
+ * Never add one that places, changes, cancels or converts anything.
+ */
+const ALLOWED_PATHS = [
+  "/rest/auth/angelbroking/user/v1/loginByPassword",
+  "/rest/secure/angelbroking/portfolio/v1/getAllHolding",
+  "/rest/secure/angelbroking/order/v1/getPosition",
+] as const;
+
+export type AllowedPath = (typeof ALLOWED_PATHS)[number];
+
 export type Fetch = typeof fetch;
 
 export interface ApiConfig {
@@ -25,9 +37,12 @@ const envelope = z.object({
 /** Sends one SmartAPI request and returns the `data` part of the response. */
 export async function request(
   config: ApiConfig,
-  path: string,
+  path: AllowedPath,
   options: { method: "GET" | "POST"; body?: unknown; token?: string },
 ): Promise<unknown> {
+  if (!ALLOWED_PATHS.includes(path)) {
+    throw new AngelOneError("This server is read-only and does not make that call.");
+  }
   const response = await (config.fetch ?? fetch)(`${BASE_URL}${path}`, {
     method: options.method,
     headers: {
