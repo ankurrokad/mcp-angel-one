@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { AuthRepository } from "../src/angelone/auth-repository.js";
+import { type AllowedPath, request } from "../src/angelone/http.js";
 import { PortfolioRepository } from "../src/angelone/portfolio-repository.js";
 import { NotSignedInError, nextMidnightIst, SessionStore } from "../src/session.js";
 import { getHoldings } from "../src/use-cases/get-holdings.js";
@@ -98,5 +99,15 @@ describe("positions", () => {
     await expect(new PortfolioRepository(api.config).getPositions("test-token")).resolves.toEqual(
       [],
     );
+  });
+});
+
+describe("read-only", () => {
+  it("refuses a call that would act on the account", async () => {
+    const api = fakeApi();
+    const path = "/rest/secure/angelbroking/order/v1/placeOrder" as AllowedPath;
+
+    await expect(request(api.config, path, { method: "POST" })).rejects.toThrow("read-only");
+    expect(api.fetch).not.toHaveBeenCalled();
   });
 });

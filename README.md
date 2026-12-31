@@ -5,6 +5,8 @@ A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for an
 
 This is a learning project. It starts very small and grows one MCP feature at a time.
 
+The server is read-only: it reads your account data and cannot place or change orders.
+
 > **Status:** early. The server can report its setup and read your holdings and positions.
 >
 > This project is not affiliated with or endorsed by Angel One. Use it at your own risk.
@@ -143,19 +145,17 @@ tests/
 
 ## Roadmap
 
-Read-only features come first. The order may change.
+Everything is read-only. The order may change.
 
 - [x] Server scaffold and `server_status` tool
 - [x] Log in to SmartAPI and manage the session
 - [x] Holdings tool, with the one-time code asked through elicitation
 - [x] Positions tool
-- [ ] More read-only tools: profile, quotes
+- [ ] More account data: profile, funds, order book, trade book
 - [ ] Resources and resource templates
 - [ ] Prompts
 - [ ] Structured errors, logging and progress notifications
-- [ ] Elicitation to confirm actions
 - [ ] Streamable HTTP transport and authorization, for use as a remote connector
-- [ ] Order placement, only with explicit user confirmation
 
 ## License
 
