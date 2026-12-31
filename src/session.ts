@@ -24,9 +24,13 @@ export class SessionStore {
     this.#session = { token, expiresAt: nextMidnightIst(this.now()) };
   }
 
+  isSignedIn(): boolean {
+    return this.#session !== undefined && this.now() < this.#session.expiresAt;
+  }
+
   /** The current token, or a `NotSignedInError` when there is none or it has expired. */
   requireToken(): string {
-    if (!this.#session || this.now() >= this.#session.expiresAt) {
+    if (!this.#session || !this.isSignedIn()) {
       this.clear();
       throw new NotSignedInError();
     }

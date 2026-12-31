@@ -29,7 +29,7 @@ describe("server_status", () => {
 
     const { tools } = await client.listTools();
 
-    expect(tools.map((tool) => tool.name)).toEqual(["server_status"]);
+    expect(tools.map((tool) => tool.name)).toEqual(["server_status", "get_holdings"]);
     expect(tools[0]?.annotations?.readOnlyHint).toBe(true);
   });
 

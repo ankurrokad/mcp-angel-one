@@ -5,8 +5,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for an
 
 This is a learning project. It starts very small and grows one MCP feature at a time.
 
-> **Status:** early. The server exposes one tool. SmartAPI sign-in and holdings are
-> written, but not yet exposed as MCP tools.
+> **Status:** early. The server can report its setup and read your holdings.
 >
 > This project is not affiliated with or endorsed by Angel One. Use it at your own risk.
 
@@ -15,6 +14,21 @@ This is a learning project. It starts very small and grows one MCP feature at a 
 | Tool            | What it does                                                                  |
 | --------------- | ----------------------------------------------------------------------------- |
 | `server_status` | Returns the server version and which Angel One credential variables are unset |
+| `get_holdings`  | Lists your holdings, asking for your one-time code when you are not signed in |
+
+## Signing in
+
+When a tool needs your account and there is no live session, the server asks your MCP
+client for the code from your authenticator app
+([elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation)).
+The client prompts you and sends your answer to the server, so the model never sees it.
+The session is kept in memory until midnight IST or until the server stops.
+
+The client must support form elicitation, otherwise `get_holdings` fails.
+
+The MCP specification says not to collect passwords or access credentials through form
+elicitation, because the client sees what you type. A one-time code is short-lived, but
+only use this with a client you trust.
 
 ## Requirements
 
@@ -123,6 +137,7 @@ scripts/
   holdings.ts           manual test against the live API
 tests/
   server.test.ts        end-to-end tests with a real MCP client over stdio
+  sign-in.test.ts       the one-time code prompt, against a fake Angel One
 ```
 
 ## Roadmap
@@ -131,12 +146,12 @@ Read-only features come first. The order may change.
 
 - [x] Server scaffold and `server_status` tool
 - [x] Log in to SmartAPI and manage the session
-- [x] Fetch holdings from SmartAPI (not yet a tool)
-- [ ] Read-only tools: profile, holdings, positions, quotes
+- [x] Holdings tool, with the one-time code asked through elicitation
+- [ ] More read-only tools: profile, positions, quotes
 - [ ] Resources and resource templates
 - [ ] Prompts
 - [ ] Structured errors, logging and progress notifications
-- [ ] Elicitation (asking the user for input or confirmation)
+- [ ] Elicitation to confirm actions
 - [ ] Streamable HTTP transport and authorization, for use as a remote connector
 - [ ] Order placement, only with explicit user confirmation
 
