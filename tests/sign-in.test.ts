@@ -29,7 +29,12 @@ async function connect(mode: "legacy" | "auto", ...answers: ElicitResult[]) {
     }),
   );
   clients.push(client);
-  return { client, prompts, getHoldings: () => client.callTool({ name: "get_holdings" }) };
+  return {
+    client,
+    prompts,
+    getHoldings: () => client.callTool({ name: "get_holdings" }),
+    getPositions: () => client.callTool({ name: "get_positions" }),
+  };
 }
 
 const code = (totp: string): ElicitResult => ({ action: "accept", content: { totp } });
@@ -51,6 +56,30 @@ describe.each(["legacy", "auto"] as const)("one-time code prompt (%s protocol)",
     expect(second.structuredContent).toEqual({ holdings: [] });
     expect(prompts).toHaveLength(1);
     expect(JSON.stringify([first, second])).not.toContain("secret-");
+  });
+
+  it("shares one sign-in between tools", async () => {
+    const { prompts, getPositions, getHoldings } = await connect(mode, code("123456"));
+
+    const positions = await getPositions();
+    await getHoldings();
+
+    expect(positions.structuredContent).toEqual({
+      positions: [
+        {
+          symbol: "SBIN-EQ",
+          exchange: "NSE",
+          productType: "INTRADAY",
+          netQuantity: -2,
+          buyQuantity: 0,
+          sellQuantity: 2,
+          averageNetPrice: 550.5,
+          lastPrice: null,
+          profitAndLoss: null,
+        },
+      ],
+    });
+    expect(prompts).toHaveLength(1);
   });
 
   it("asks again after a wrong code", async () => {

@@ -90,3 +90,13 @@ describe("sign in and get holdings", () => {
     expect(() => sessions.requireToken()).toThrow(NotSignedInError);
   });
 });
+
+describe("positions", () => {
+  it("returns an empty list when Angel One sends no data", async () => {
+    const api = fakeApi(ok(null));
+
+    await expect(new PortfolioRepository(api.config).getPositions("test-token")).resolves.toEqual(
+      [],
+    );
+  });
+});
